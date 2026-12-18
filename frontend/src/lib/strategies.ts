@@ -180,7 +180,7 @@ export const MAX_PERCENTAGE = 100;
  * for a specific auction budget, using standard rounding.
  */
 export function percentageToCredits(percentage: number, budget: number): number {
-	return Math.round((percentage / 100) * budget);
+	return Math.round((Math.round(percentage * 10) * budget) / 1000);
 }
 
 /**

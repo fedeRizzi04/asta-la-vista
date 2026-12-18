@@ -9,6 +9,11 @@ who use the app.
 
 ## [Unreleased]
 
+### Fixed
+
+- A maximum price set as a percentage could show 1 credit less than it should, for example 48
+  instead of 49 credits for 9.7% of 500.
+
 ## [0.5.1] - 2026-11-26
 
 ### Fixed
