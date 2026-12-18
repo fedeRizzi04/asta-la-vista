@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from collections.abc import Iterable
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from asta_la_vista.domain import model
@@ -99,10 +99,9 @@ class StrategyRepository:
     def get_by_name(self, name: str) -> model.Strategy | None:
         # Names are compared case-insensitively, the same way tier names are
         # compared inside a strategy.
-        statement = select(model.Strategy).where(
-            func.lower(model.Strategy.name) == name.strip().lower()
-        )
-        return self.session.scalars(statement).first()
+        wanted = name.strip().casefold()
+        strategies = self.session.scalars(select(model.Strategy))
+        return next((s for s in strategies if s.name.casefold() == wanted), None)
 
     def list_containing_player(self, player_id: str) -> list[model.Strategy]:
         statement = (

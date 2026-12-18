@@ -13,6 +13,9 @@ who use the app.
 
 - A maximum price set as a percentage could show 1 credit less than it should, for example 48
   instead of 49 credits for 9.7% of 500.
+- Creating, renaming, duplicating or importing a strategy with the name of an existing one that
+  contains an accented capital letter, such as "Élite" or "CITTÀ", now says that the name is taken
+  instead of showing an unexpected error.
 
 ## [0.5.1] - 2026-11-26
 
